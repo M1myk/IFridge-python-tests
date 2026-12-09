@@ -5,7 +5,7 @@ Przypadki obejmują poprawne i błędne dane.
 
 EP — klasy równoważności. AWB — analiza wartości brzegowych.
 Dla hasła sprawdzana jest minimalna długość: 7 i 8 znaków.
-Dane kont znajdują się w `tests/data/accounts.py`.
+Dane znajdują się w `tests/data/accounts.py` i `tests/data/pantry.py`.
 
 ## Przypadki testowe
 
@@ -33,3 +33,38 @@ Dane kont znajdują się w `tests/data/accounts.py`.
 | Poprawne i błędne uwierzytelnianie | TC-06, TC-07, TC-08 |
 | Zakończenie sesji | TC-09 |
 | Ochrona dostępu | TC-07, TC-08, TC-09, TC-10 |
+
+
+## Lodówka
+
+Warunki wspólne: zalogowane konto testowe i produkt „Ryż testowy” w katalogu,
+jednostka g. Dane przygotowywane są osobno dla każdego przypadku.
+Walidacja ilości obejmuje komunikaty przeglądarki oraz formularza Django.
+
+| ID | Cel | Warunki wstępne | Kroki | Dane | Oczekiwany rezultat | Technika |
+|---|---|---|---|---|---|---|
+| TC-11 | Dodanie produktu | Pusta lodówka | Wybierz produkt z listy; wpisz ilość; dodaj | 150 g | W lodówce pojawia się 150 g produktu | EP poprawna |
+| TC-12 | Dodanie istniejącego produktu | W lodówce 150 g | Ponownie dodaj ten produkt | 50 g | Jeden wpis z ilością 200 g | Scenariusz pozytywny |
+| TC-13 | Edycja ilości | W lodówce 150 g | Otwórz edycję; sprawdź blokadę produktu; wpisz ilość; zapisz | 80 g | Ilość wynosi 80 g; produkt jest ten sam | Scenariusz pozytywny |
+| TC-14 | Odrzucenie ilości ujemnej | Pusta lodówka | Wybierz produkt; wpisz ilość; wyślij | -0.001 | Formularz blokuje zapis; brak wpisu | EP niepoprawna |
+| TC-15 | Odrzucenie zera | Pusta lodówka | Wybierz produkt; wpisz ilość; wyślij | 0 | Formularz blokuje zapis; brak wpisu | AWB poniżej minimum |
+| TC-16 | Odrzucenie nadmiernej precyzji | Pusta lodówka | Wybierz produkt; wpisz ilość; wyślij | 0.0001 | Formularz blokuje zapis; brak wpisu | EP niepoprawna |
+| TC-17 | Wymagana ilość | Pusta lodówka | Wybierz produkt; zostaw pustą ilość; wyślij | Puste pole | Formularz blokuje zapis; brak wpisu | EP niepoprawna |
+| TC-18 | Przekroczenie maksimum | Pusta lodówka | Wybierz produkt; wpisz ilość; wyślij | 10000000 | Formularz blokuje zapis; brak wpisu | AWB powyżej maksimum |
+| TC-19 | Najmniejsza poprawna ilość | Pusta lodówka | Wybierz produkt; wpisz ilość; dodaj | 0.001 g | Zapis i wyświetlenie 0.001 g | AWB minimum |
+| TC-20 | Największa poprawna ilość | Pusta lodówka | Wybierz produkt; wpisz ilość; dodaj | 9999999.999 g | Zapis i wyświetlenie podanej ilości | AWB maksimum |
+| TC-21 | Anulowanie usunięcia | W lodówce 150 g | Kliknij Usuń; kliknij Anuluj | Produkt testowy | Produkt i ilość pozostają w lodówce | Scenariusz pozytywny |
+| TC-22 | Potwierdzenie usunięcia | W lodówce 150 g | Kliknij Usuń; potwierdź usunięcie | Produkt testowy | Pusta lodówka; produkt pozostaje w katalogu | Scenariusz pozytywny |
+| TC-23 | Pusta lodówka | Konto bez zapasów | Otwórz lodówkę | Brak zapasów | Komunikat „Twoja lodówka jest pusta” | EP pusty zbiór |
+| TC-24 | Izolacja kont | Inne konto ma 300 g; własne nie ma zapasów | Otwórz własną lodówkę | Dwa konta | Produkty drugiego konta nie są widoczne | Kontrola dostępu |
+
+## Pokrycie lodówki
+
+| Wymaganie | Przypadki |
+|---|---|
+| Dodawanie i sumowanie zapasów | TC-11, TC-12 |
+| Edycja ilości | TC-13 |
+| Walidacja ilości | TC-14–TC-20 |
+| Usuwanie i anulowanie | TC-21, TC-22 |
+| Pusta lista | TC-23 |
+| Własne zapasy użytkownika | TC-24 |

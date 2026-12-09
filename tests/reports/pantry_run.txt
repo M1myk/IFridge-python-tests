@@ -1,0 +1,116 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+testpaths: cases
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 24 items
+
+cases/test_accounts.py::test_tc01_registration PASSED                    [  4%]
+cases/test_accounts.py::test_tc02_duplicate_email PASSED                 [  8%]
+cases/test_accounts.py::test_tc03_password_mismatch PASSED               [ 12%]
+cases/test_accounts.py::test_password_boundary[TC04-7-chars] PASSED      [ 16%]
+cases/test_accounts.py::test_password_boundary[TC05-8-chars] PASSED      [ 20%]
+cases/test_accounts.py::test_tc06_login PASSED                           [ 25%]
+cases/test_accounts.py::test_invalid_login[TC07-wrong-password] PASSED   [ 29%]
+cases/test_accounts.py::test_invalid_login[TC08-unknown-user] PASSED     [ 33%]
+cases/test_accounts.py::test_tc09_logout PASSED                          [ 37%]
+cases/test_accounts.py::test_tc10_anonymous_access PASSED                [ 41%]
+cases/test_pantry.py::test_tc11_add_product PASSED                       [ 45%]
+cases/test_pantry.py::test_tc12_add_existing PASSED                      [ 50%]
+cases/test_pantry.py::test_tc13_edit_quantity PASSED                     [ 54%]
+cases/test_pantry.py::test_invalid_quantity[TC14-negative] PASSED        [ 58%]
+cases/test_pantry.py::test_invalid_quantity[TC15-zero] PASSED            [ 62%]
+cases/test_pantry.py::test_invalid_quantity[TC16-precision] PASSED       [ 66%]
+cases/test_pantry.py::test_invalid_quantity[TC17-empty] PASSED           [ 70%]
+cases/test_pantry.py::test_invalid_quantity[TC18-overflow] FAILED        [ 75%]
+cases/test_pantry.py::test_valid_quantity_boundary[TC19-minimum] PASSED  [ 79%]
+cases/test_pantry.py::test_valid_quantity_boundary[TC20-maximum] PASSED  [ 83%]
+cases/test_pantry.py::test_tc21_cancel_delete PASSED                     [ 87%]
+cases/test_pantry.py::test_tc22_confirm_delete PASSED                    [ 91%]
+cases/test_pantry.py::test_tc23_empty_pantry PASSED                      [ 95%]
+cases/test_pantry.py::test_tc24_account_isolation PASSED                 [100%]
+
+=================================== FAILURES ===================================
+_____________________ test_invalid_quantity[TC18-overflow] _____________________
+
+pantry_page = <tests.pages.pantry.PantryPage object at 0x10a4d5040>
+product = <Product: Ryż testowy>, quantity = '10000000'
+account = <User: selenium_owner>
+
+    @pytest.mark.parametrize(
+        "quantity", INVALID_QUANTITIES,
+        ids=["TC14-negative", "TC15-zero", "TC16-precision",
+             "TC17-empty", "TC18-overflow"],
+    )
+    def test_invalid_quantity(pantry_page, product, quantity, account):
+>       assert pantry_page.invalid_quantity(product.pk, quantity)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cases/test_pantry.py:75: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages/pantry.py:62: in invalid_quantity
+    return self.wait.until(lambda driver: driver.execute_script(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="aba8815a916ff4db2ec5f367f77cbcd3")>
+method = <function PantryPage.invalid_quantity.<locals>.<lambda> at 0x10bc37480>
+message = ''
+
+    def until(self, method: Callable[[D], Literal[False] | T], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Args:
+            method: A callable object that takes a WebDriver instance as an
+                argument.
+            message: Optional message for TimeoutException.
+    
+        Returns:
+            The result of the last call to `method`.
+    
+        Raises:
+            TimeoutException: If 'method' does not return a truthy value within
+                the WebDriverWait object's timeout.
+    
+        Example:
+            >>> from selenium.webdriver.common.by import By
+            >>> from selenium.webdriver.support.wait import WebDriverWait
+            >>> from selenium.webdriver.support import expected_conditions as EC
+            >>>
+            >>> # Wait until an element is visible on the page
+            >>> wait = WebDriverWait(driver, 10)
+            >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+            >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+../.venv/lib/python3.14/site-packages/selenium/webdriver/support/wait.py:121: TimeoutException
+------------------------------ Captured log setup ------------------------------
+WARNING  django.request:log.py:283 Not Found: /favicon.ico
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/results.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/tests.html -
+=========================== short test summary info ============================
+FAILED cases/test_pantry.py::test_invalid_quantity[TC18-overflow] - selenium....
+======================== 1 failed, 23 passed in 51.77s =========================

@@ -12,3 +12,7 @@ Testy napisane są w Pythonie z użyciem Selenium i pytest.
 Synchronizacja korzysta z WebDriverWait. Lokalizatory używają ID i CSS.
 Dane są parametryzowane. Każdy test ma nową przeglądarkę oraz przygotowane
 osobno dane. Przeglądarka jest zamykana po teście.
+
+Obiekty stron kont są w `tests/pages/accounts.py`, a lodówki w
+`tests/pages/pantry.py`. Testy lodówki używają listy rozwijanej produktów
+i formularzy dodawania, edycji oraz potwierdzenia usunięcia.
