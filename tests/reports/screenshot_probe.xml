@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="2.695" timestamp="2026-12-09T13:50:45.988942+00:00" hostname="MacBook-Pro-Dima.local"><testcase classname="cases.test_screenshot_probe" name="test_screenshot_probe" time="2.247"><failure message="AssertionError: Kontrolowana próba zapisu zrzutu; poza zestawem zaliczeniowym&#10;assert False">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="f4f8b29b8ff6890ef1de8c0b0d7e6347")&gt;
+app_url = 'http://localhost:58972'
+
+    def test_screenshot_probe(driver, app_url):
+        driver.get(app_url + "/accounts/login/")
+&gt;       assert False, "Kontrolowana próba zapisu zrzutu; poza zestawem zaliczeniowym"
+E       AssertionError: Kontrolowana próba zapisu zrzutu; poza zestawem zaliczeniowym
+E       assert False
+
+cases/test_screenshot_probe.py:3: AssertionError</failure></testcase></testsuite></testsuites>

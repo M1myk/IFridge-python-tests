@@ -1,0 +1,1 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="1" time="3.004" timestamp="2026-12-09T13:57:02.134959+00:00" hostname="MacBook-Pro-Dima.local"><testcase classname="cases.test_accounts" name="test_tc06_login" time="2.884" /></testsuite></testsuites>
