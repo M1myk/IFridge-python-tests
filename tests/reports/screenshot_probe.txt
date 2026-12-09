@@ -1,0 +1,34 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 1 item
+
+cases/test_screenshot_probe.py::test_screenshot_probe FAILED             [100%]
+
+=================================== FAILURES ===================================
+____________________________ test_screenshot_probe _____________________________
+
+driver = <selenium.webdriver.chrome.webdriver.WebDriver (session="f4f8b29b8ff6890ef1de8c0b0d7e6347")>
+app_url = 'http://localhost:58972'
+
+    def test_screenshot_probe(driver, app_url):
+        driver.get(app_url + "/accounts/login/")
+>       assert False, "Kontrolowana próba zapisu zrzutu; poza zestawem zaliczeniowym"
+E       AssertionError: Kontrolowana próba zapisu zrzutu; poza zestawem zaliczeniowym
+E       assert False
+
+cases/test_screenshot_probe.py:3: AssertionError
+---------------------------- Captured stderr setup -----------------------------
+Creating test database for alias 'default'...
+--------------------------- Captured stderr teardown ---------------------------
+Destroying test database for alias 'default'...
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/screenshot_probe.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/screenshot_probe.html -
+=========================== short test summary info ============================
+FAILED cases/test_screenshot_probe.py::test_screenshot_probe - AssertionError...
+============================== 1 failed in 2.69s ===============================

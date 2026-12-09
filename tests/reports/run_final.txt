@@ -1,0 +1,25 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+testpaths: cases
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 10 items
+
+cases/test_accounts.py::test_tc01_registration PASSED                    [ 10%]
+cases/test_accounts.py::test_tc02_duplicate_email PASSED                 [ 20%]
+cases/test_accounts.py::test_tc03_password_mismatch PASSED               [ 30%]
+cases/test_accounts.py::test_password_boundary[TC04-7-chars] PASSED      [ 40%]
+cases/test_accounts.py::test_password_boundary[TC05-8-chars] PASSED      [ 50%]
+cases/test_accounts.py::test_tc06_login PASSED                           [ 60%]
+cases/test_accounts.py::test_invalid_login[TC07-wrong-password] PASSED   [ 70%]
+cases/test_accounts.py::test_invalid_login[TC08-unknown-user] PASSED     [ 80%]
+cases/test_accounts.py::test_tc09_logout PASSED                          [ 90%]
+cases/test_accounts.py::test_tc10_anonymous_access PASSED                [100%]
+
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/results.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/accounts.html -
+============================= 10 passed in 16.12s ==============================
