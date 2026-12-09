@@ -1,0 +1,40 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+testpaths: cases
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 25 items
+
+cases/test_accounts.py::test_tc01_registration PASSED                    [  4%]
+cases/test_accounts.py::test_tc02_duplicate_email PASSED                 [  8%]
+cases/test_accounts.py::test_password_boundary[TC03-7-chars] PASSED      [ 12%]
+cases/test_accounts.py::test_password_boundary[TC04-8-chars] PASSED      [ 16%]
+cases/test_accounts.py::test_tc05_login PASSED                           [ 20%]
+cases/test_accounts.py::test_invalid_login[TC06-wrong-password] PASSED   [ 24%]
+cases/test_accounts.py::test_tc07_logout PASSED                          [ 28%]
+cases/test_pantry.py::test_tc08_add_product PASSED                       [ 32%]
+cases/test_pantry.py::test_tc09_add_existing PASSED                      [ 36%]
+cases/test_pantry.py::test_tc10_edit_quantity PASSED                     [ 40%]
+cases/test_pantry.py::test_invalid_quantity[TC11-zero] PASSED            [ 44%]
+cases/test_pantry.py::test_valid_quantity_boundary[TC12-minimum] PASSED  [ 48%]
+cases/test_pantry.py::test_tc13_cancel_delete PASSED                     [ 52%]
+cases/test_pantry.py::test_tc14_confirm_delete PASSED                    [ 56%]
+cases/test_pantry.py::test_tc15_account_isolation PASSED                 [ 60%]
+cases/test_recipes.py::test_tc16_category PASSED                         [ 64%]
+cases/test_recipes.py::test_time_boundary[TC17-short-20] PASSED          [ 68%]
+cases/test_recipes.py::test_time_boundary[TC18-medium-21-45] PASSED      [ 72%]
+cases/test_recipes.py::test_time_boundary[TC19-long-46] PASSED           [ 76%]
+cases/test_recipes.py::test_tc20_no_matches PASSED                       [ 80%]
+cases/test_recipes.py::test_missing_ingredients[TC21-missing-50] PASSED  [ 84%]
+cases/test_recipes.py::test_missing_ingredients[TC22-exact-stock] PASSED [ 88%]
+cases/test_recipes.py::test_tc23_add_favorite PASSED                     [ 92%]
+cases/test_recipes.py::test_tc24_remove_favorite PASSED                  [ 96%]
+cases/test_recipes.py::test_tc25_generation_error_dialog PASSED          [100%]
+
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/results.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/tests.html -
+============================= 25 passed in 46.96s ==============================

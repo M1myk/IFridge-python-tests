@@ -16,3 +16,9 @@ osobno dane. Przeglądarka jest zamykana po teście.
 Obiekty stron kont są w `tests/pages/accounts.py`, a lodówki w
 `tests/pages/pantry.py`. Testy lodówki używają listy rozwijanej produktów
 i formularzy dodawania, edycji oraz potwierdzenia usunięcia.
+
+Obiekt strony przepisów jest w `tests/pages/recipes.py`, dane w
+`tests/data/recipes.py`, a scenariusze w `tests/cases/test_recipes.py`.
+Filtry obsługiwane są przez Select.
+Test modala zapisuje jego stan i blokadę przycisków po zdarzeniu submit,
+przed przejściem na odpowiedź POST. Odpowiedź AI jest symulowana.

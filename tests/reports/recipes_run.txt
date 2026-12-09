@@ -1,0 +1,118 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 14 items
+
+cases/test_recipes.py::test_tc25_initial_page PASSED                     [  7%]
+cases/test_recipes.py::test_tc26_category PASSED                         [ 14%]
+cases/test_recipes.py::test_time_boundary[TC27-short-20] PASSED          [ 21%]
+cases/test_recipes.py::test_time_boundary[TC28-medium-21-45] PASSED      [ 28%]
+cases/test_recipes.py::test_time_boundary[TC29-long-46] PASSED           [ 35%]
+cases/test_recipes.py::test_tc30_no_matches PASSED                       [ 42%]
+cases/test_recipes.py::test_missing_ingredients[TC31-missing-50] PASSED  [ 50%]
+cases/test_recipes.py::test_missing_ingredients[TC32-exact-stock] PASSED [ 57%]
+cases/test_recipes.py::test_tc33_details PASSED                          [ 64%]
+cases/test_recipes.py::test_tc34_add_favorite PASSED                     [ 71%]
+cases/test_recipes.py::test_tc35_remove_favorite PASSED                  [ 78%]
+cases/test_recipes.py::test_tc36_empty_favorites PASSED                  [ 85%]
+cases/test_recipes.py::test_tc37_favorites_isolation PASSED              [ 92%]
+cases/test_recipes.py::test_tc38_generation_error_dialog FAILED          [100%]
+
+=================================== FAILURES ===================================
+______________________ test_tc38_generation_error_dialog _______________________
+
+recipes_page = <tests.pages.recipes.RecipesPage object at 0x10c0775b0>
+recipe_data = (<Product: Ryż testowy>, [<Recipe: Ryż na śniadanie>, <Recipe: Zupa ryżowa krótka>, <Recipe: Zupa ryżowa długa>, <Recipe: Ryż zapiekany>])
+account = <User: selenium_owner>
+
+    def test_tc38_generation_error_dialog(recipes_page, recipe_data, account):
+        product, _ = recipe_data
+        PantryItem.objects.create(
+            user=account, product=product, quantity=Decimal("150"), unit="g",
+        )
+        release = Event()
+    
+        def unavailable(*args, **kwargs):
+            release.wait(timeout=15)
+            raise GenerationError(GENERATION_ERROR)
+    
+        with patch(
+            "ai_integration.services.request_candidates", side_effect=unavailable,
+        ) as api:
+            recipes_page.open("/recipes/")
+            try:
+                recipes_page.start_generation()
+>               assert recipes_page.loading_dialog().is_displayed()
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+cases/test_recipes.py:162: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+pages/recipes.py:59: in loading_dialog
+    return self.wait.until(EC.visibility_of_element_located(
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = <selenium.webdriver.support.wait.WebDriverWait (session="da28c308d0b1509a918886e78d69f35c")>
+method = <function visibility_of_element_located.<locals>._predicate at 0x10c0ecd50>
+message = ''
+
+    def until(self, method: Callable[[D], Literal[False] | T], message: str = "") -> T:
+        """Wait until the method returns a value that is not False.
+    
+        Calls the method provided with the driver as an argument until the
+        return value does not evaluate to ``False``.
+    
+        Args:
+            method: A callable object that takes a WebDriver instance as an
+                argument.
+            message: Optional message for TimeoutException.
+    
+        Returns:
+            The result of the last call to `method`.
+    
+        Raises:
+            TimeoutException: If 'method' does not return a truthy value within
+                the WebDriverWait object's timeout.
+    
+        Example:
+            >>> from selenium.webdriver.common.by import By
+            >>> from selenium.webdriver.support.wait import WebDriverWait
+            >>> from selenium.webdriver.support import expected_conditions as EC
+            >>>
+            >>> # Wait until an element is visible on the page
+            >>> wait = WebDriverWait(driver, 10)
+            >>> element = wait.until(EC.visibility_of_element_located((By.ID, "exampleId")))
+            >>> print(element.text)
+        """
+        screen = None
+        stacktrace = None
+    
+        end_time = time.monotonic() + self._timeout
+        while True:
+            try:
+                value = method(self._driver)
+                if value:
+                    return value
+            except self._ignored_exceptions as exc:
+                screen = getattr(exc, "screen", None)
+                stacktrace = getattr(exc, "stacktrace", None)
+            if time.monotonic() > end_time:
+                break
+            time.sleep(self._poll)
+>       raise TimeoutException(message, screen, stacktrace)
+E       selenium.common.exceptions.TimeoutException: Message:
+
+../.venv/lib/python3.14/site-packages/selenium/webdriver/support/wait.py:121: TimeoutException
+------------------------------ Captured log setup ------------------------------
+WARNING  django.request:log.py:283 Not Found: /favicon.ico
+--------------------------- Captured stderr teardown ---------------------------
+Destroying test database for alias 'default'...
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/results.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/tests.html -
+=========================== short test summary info ============================
+FAILED cases/test_recipes.py::test_tc38_generation_error_dialog - selenium.co...
+======================== 1 failed, 13 passed in 43.57s =========================

@@ -1,0 +1,27 @@
+cases/test_accounts.py::test_tc01_registration
+cases/test_accounts.py::test_tc02_duplicate_email
+cases/test_accounts.py::test_password_boundary[TC03-7-chars]
+cases/test_accounts.py::test_password_boundary[TC04-8-chars]
+cases/test_accounts.py::test_tc05_login
+cases/test_accounts.py::test_invalid_login[TC06-wrong-password]
+cases/test_accounts.py::test_tc07_logout
+cases/test_pantry.py::test_tc08_add_product
+cases/test_pantry.py::test_tc09_add_existing
+cases/test_pantry.py::test_tc10_edit_quantity
+cases/test_pantry.py::test_invalid_quantity[TC11-zero]
+cases/test_pantry.py::test_valid_quantity_boundary[TC12-minimum]
+cases/test_pantry.py::test_tc13_cancel_delete
+cases/test_pantry.py::test_tc14_confirm_delete
+cases/test_pantry.py::test_tc15_account_isolation
+cases/test_recipes.py::test_tc16_category
+cases/test_recipes.py::test_time_boundary[TC17-short-20]
+cases/test_recipes.py::test_time_boundary[TC18-medium-21-45]
+cases/test_recipes.py::test_time_boundary[TC19-long-46]
+cases/test_recipes.py::test_tc20_no_matches
+cases/test_recipes.py::test_missing_ingredients[TC21-missing-50]
+cases/test_recipes.py::test_missing_ingredients[TC22-exact-stock]
+cases/test_recipes.py::test_tc23_add_favorite
+cases/test_recipes.py::test_tc24_remove_favorite
+cases/test_recipes.py::test_tc25_generation_error_dialog
+
+25 tests collected in 0.57s

@@ -1,1 +1,155 @@
-<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="0" skipped="0" tests="24" time="50.846" timestamp="2026-12-09T14:47:59.754185+00:00" hostname="MacBook-Pro-Dima.local"><testcase classname="cases.test_accounts" name="test_tc01_registration" time="2.516" /><testcase classname="cases.test_accounts" name="test_tc02_duplicate_email" time="1.311" /><testcase classname="cases.test_accounts" name="test_tc03_password_mismatch" time="1.003" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC04-7-chars]" time="1.532" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC05-8-chars]" time="1.274" /><testcase classname="cases.test_accounts" name="test_tc06_login" time="1.323" /><testcase classname="cases.test_accounts" name="test_invalid_login[TC07-wrong-password]" time="1.356" /><testcase classname="cases.test_accounts" name="test_invalid_login[TC08-unknown-user]" time="1.662" /><testcase classname="cases.test_accounts" name="test_tc09_logout" time="1.721" /><testcase classname="cases.test_accounts" name="test_tc10_anonymous_access" time="4.169" /><testcase classname="cases.test_pantry" name="test_tc11_add_product" time="2.106" /><testcase classname="cases.test_pantry" name="test_tc12_add_existing" time="2.376" /><testcase classname="cases.test_pantry" name="test_tc13_edit_quantity" time="2.119" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC14-negative]" time="7.290" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC15-zero]" time="3.352" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC16-precision]" time="1.427" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC17-empty]" time="1.354" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC18-overflow]" time="1.594" /><testcase classname="cases.test_pantry" name="test_valid_quantity_boundary[TC19-minimum]" time="1.728" /><testcase classname="cases.test_pantry" name="test_valid_quantity_boundary[TC20-maximum]" time="2.288" /><testcase classname="cases.test_pantry" name="test_tc21_cancel_delete" time="1.630" /><testcase classname="cases.test_pantry" name="test_tc22_confirm_delete" time="1.559" /><testcase classname="cases.test_pantry" name="test_tc23_empty_pantry" time="1.672" /><testcase classname="cases.test_pantry" name="test_tc24_account_isolation" time="2.325" /></testsuite></testsuites>
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="1" failures="0" skipped="0" tests="25" time="47.285" timestamp="2026-12-09T15:03:25.811354+00:00" hostname="MacBook-Pro-Dima.local"><testcase classname="cases.test_accounts" name="test_tc01_registration" time="3.207" /><testcase classname="cases.test_accounts" name="test_tc02_duplicate_email" time="2.369" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC03-7-chars]" time="2.590" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC04-8-chars]" time="1.653" /><testcase classname="cases.test_accounts" name="test_tc05_login" time="1.583" /><testcase classname="cases.test_accounts" name="test_invalid_login[TC06-wrong-password]" time="1.731" /><testcase classname="cases.test_accounts" name="test_tc07_logout" time="1.671" /><testcase classname="cases.test_pantry" name="test_tc08_add_product" time="1.951" /><testcase classname="cases.test_pantry" name="test_tc09_add_existing" time="1.751" /><testcase classname="cases.test_pantry" name="test_tc10_edit_quantity" time="2.284" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC11-zero]" time="1.673" /><testcase classname="cases.test_pantry" name="test_valid_quantity_boundary[TC12-minimum]" time="2.293" /><testcase classname="cases.test_pantry" name="test_tc13_cancel_delete" time="1.888" /><testcase classname="cases.test_pantry" name="test_tc14_confirm_delete" time="2.120" /><testcase classname="cases.test_pantry" name="test_tc15_account_isolation" time="1.660" /><testcase classname="cases.test_recipes" name="test_tc16_category" time="1.581" /><testcase classname="cases.test_recipes" name="test_time_boundary[TC17-short-20]" time="1.437"><error message="failed on setup with &quot;selenium.common.exceptions.WebDriverException: Message: unknown error: unhandled inspector error: {&quot;code&quot;:-32000,&quot;message&quot;:&quot;Node with given id does not belong to the document&quot;}&#10;  (Session info: chrome=158.0.8127.108)&#10;Stacktrace:&#10;0   chromedriver                        0x00000001004dd744 chromedriver + 3086148&#10;[+27 more lines; full report in element text]">driver = &lt;selenium.webdriver.chrome.webdriver.WebDriver (session="aa71597e4b737b1cbf51549138da8982")&gt;, app_url = 'http://localhost:63482', account = &lt;User: selenium_owner&gt;
+recipe_data = (&lt;Product: Ryż testowy&gt;, [&lt;Recipe: Ryż na śniadanie&gt;, &lt;Recipe: Zupa ryżowa krótka&gt;, &lt;Recipe: Zupa ryżowa długa&gt;, &lt;Recipe: Ryż zapiekany&gt;])
+
+    @pytest.fixture
+    def recipes_page(driver, app_url, account, recipe_data):
+        login = LoginPage(driver, app_url)
+&gt;       login.login(ACCOUNT["username"], ACCOUNT["password"])
+
+cases/test_recipes.py:43: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+pages/accounts.py:55: in login
+    self.submit()
+pages/accounts.py:29: in submit
+    self.wait.until(EC.staleness_of(old_page))
+../.venv/lib/python3.14/site-packages/selenium/webdriver/support/wait.py:112: in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.14/site-packages/selenium/webdriver/support/expected_conditions.py:546: in _predicate
+    element.is_enabled()
+../.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webelement.py:238: in is_enabled
+    return self._execute(Command.IS_ELEMENT_ENABLED)["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webelement.py:532: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+../.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:569: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x10bec6ed0&gt;
+response = {'status': 500, 'value': '{"value":{"error":"unknown error","message":"unknown error: unhandled inspector error: {\\"c...000186ee1c54 _pthread_start + 132\\n27  libsystem_pthread.dylib             0x0000000186edcc18 thread_start + 4\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -&gt; None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response.get("value")
+        if isinstance(value, str):
+            raise exception_class(value)
+        if isinstance(value, dict):
+            if message == "" and "message" in value:
+                message = value["message"]
+    
+            screen = None  # type: ignore[assignment]
+            if "screen" in value:
+                screen = value["screen"]
+    
+            stacktrace = None
+            st_value = value.get("stackTrace") or value.get("stacktrace")
+            if st_value:
+                if isinstance(st_value, str):
+                    stacktrace = st_value.split("\n")
+                else:
+                    stacktrace = []
+                    try:
+                        for frame in st_value:
+                            line = frame.get("lineNumber", "")
+                            file = frame.get("fileName", "&lt;anonymous&gt;")
+                            if line:
+                                file = f"{file}:{line}"
+                            meth = frame.get("methodName", "&lt;anonymous&gt;")
+                            if "className" in frame:
+                                meth = f"{frame['className']}.{meth}"
+                            msg = "    at %s (%s)"
+                            msg = msg % (meth, file)
+                            stacktrace.append(msg)
+                    except TypeError:
+                        pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if isinstance(value, dict):
+                if "data" in value:
+                    alert_text = value["data"].get("text")
+                elif "alert" in value:
+                    alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.WebDriverException: Message: unknown error: unhandled inspector error: {"code":-32000,"message":"Node with given id does not belong to the document"}
+E         (Session info: chrome=158.0.8127.108)
+E       Stacktrace:
+E       0   chromedriver                        0x00000001004dd744 chromedriver + 3086148
+E       1   chromedriver                        0x0000000100836f50 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 145532
+E       2   chromedriver                        0x000000010082b380 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 97452
+E       3   chromedriver                        0x000000010082a444 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 93552
+E       4   chromedriver                        0x000000010082a88c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 94648
+E       5   chromedriver                        0x00000001008424f4 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 192032
+E       6   chromedriver                        0x00000001008441fc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 199464
+E       7   chromedriver                        0x00000001008438cc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 197112
+E       8   chromedriver                        0x000000010083bdbc __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 165608
+E       9   chromedriver                        0x000000010083af64 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 161936
+E       10  chromedriver                        0x000000010083d2f8 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171044
+E       11  chromedriver                        0x000000010083d3b0 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 171228
+E       12  chromedriver                        0x000000010086a8b0 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 356828
+E       13  chromedriver                        0x000000010081c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       14  chromedriver                        0x000000010081c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       15  chromedriver                        0x000000010089fb34 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 574560
+E       16  chromedriver                        0x000000010081c37c __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 36008
+E       17  chromedriver                        0x0000000100865798 __crubit_thunk_78baa7245bd2714c__uRNvNtCsamDzngsToYq_u16web_upackage_urust6parser23parse_umagic_uand_uversion + 336068
+E       18  chromedriver                        0x00000001004ac8c8 chromedriver + 2885832
+E       19  chromedriver                        0x00000001004afb90 chromedriver + 2898832
+E       20  chromedriver                        0x00000001004960c4 chromedriver + 2793668
+E       21  chromedriver                        0x00000001004b0458 chromedriver + 2901080
+E       22  chromedriver                        0x0000000100489ca8 chromedriver + 2743464
+E       23  chromedriver                        0x00000001004cbe34 chromedriver + 3014196
+E       24  chromedriver                        0x00000001004cbf94 chromedriver + 3014548
+E       25  chromedriver                        0x00000001004dd3f4 chromedriver + 3085300
+E       26  libsystem_pthread.dylib             0x0000000186ee1c54 _pthread_start + 132
+E       27  libsystem_pthread.dylib             0x0000000186edcc18 thread_start + 4
+
+../.venv/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py:234: WebDriverException</error></testcase><testcase classname="cases.test_recipes" name="test_time_boundary[TC18-medium-21-45]" time="1.518" /><testcase classname="cases.test_recipes" name="test_time_boundary[TC19-long-46]" time="1.678" /><testcase classname="cases.test_recipes" name="test_tc20_no_matches" time="1.604" /><testcase classname="cases.test_recipes" name="test_missing_ingredients[TC21-missing-50]" time="1.638" /><testcase classname="cases.test_recipes" name="test_missing_ingredients[TC22-exact-stock]" time="1.624" /><testcase classname="cases.test_recipes" name="test_tc23_add_favorite" time="1.638" /><testcase classname="cases.test_recipes" name="test_tc24_remove_favorite" time="1.585" /><testcase classname="cases.test_recipes" name="test_tc25_generation_error_dialog" time="1.924" /></testsuite></testsuites>
