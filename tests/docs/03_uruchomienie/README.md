@@ -22,10 +22,17 @@ Nie wymagają ręcznego logowania, Dockera ani uruchomionej aplikacji.
 Po zakończeniu, z katalogu `tests/`, otwórz raport na macOS:
 
 ```bash
-open reports/accounts.html
+open reports/tests.html
 ```
 
 Na innym systemie otwórz ten plik w przeglądarce.
 Raport XML jest w `tests/reports/results.xml`.
 Zrzuty przy niepowodzeniu są zapisywane w `tests/screenshots/`
 i dołączane do raportu HTML.
+
+
+Samą lodówkę można uruchomić z katalogu `tests/`:
+
+```bash
+python -m pytest --headed cases/test_pantry.py
+```
