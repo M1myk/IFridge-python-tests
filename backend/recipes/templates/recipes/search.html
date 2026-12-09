@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Przepisy | IFridge{% endblock %}
+
+{% block content %}
+    <h1>Co możesz ugotować?</h1>
+    <form id="recipe-search-form" method="get" action="{% url 'recipes:search' %}" class="editor-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Szukaj przepisów</button>
+        <button type="submit" formmethod="post">Wygeneruj</button>
+    </form>
+    <dialog id="generation-loading" aria-labelledby="generation-loading-title" aria-describedby="generation-loading-description">
+        <div class="loading-spinner" aria-hidden="true"></div>
+        <h2 id="generation-loading-title" tabindex="-1">Generowanie przepisów…</h2>
+        <p id="generation-loading-description" role="status">Przygotowujemy propozycje dla Twojej lodówki. Poczekaj chwilę.</p>
+    </dialog>
+    <script src="{% static 'pantry/recipe-loading.js' %}" defer></script>
+
+    {% if matches is not None and not form.errors %}
+        <h2>Wyniki</h2>
+        {% if cached %}<p>Wyniki zapisane dla tych samych zapasów i filtrów.</p>{% endif %}
+        {% if historical %}<p>Brakujące ilości dotyczą stanu lodówki w chwili wyszukiwania.</p>{% endif %}
+        {% for match in matches %}
+            {% include "recipes/recipe_card.html" %}
+        {% empty %}
+            <p>Brak przepisów dla wybranych filtrów.</p>
+        {% endfor %}
+    {% endif %}
+{% endblock %}

@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Ulubione przepisy | IFridge{% endblock %}
+{% block content %}
+<h1>Ulubione przepisy</h1>
+{% for match in matches %}
+    {% include "recipes/recipe_card.html" %}
+{% empty %}
+    <p>Nie masz jeszcze ulubionych przepisów.</p>
+    <a href="{% url 'recipes:search' %}">Przejdź do przepisów</a>
+{% endfor %}
+{% if is_paginated %}
+<nav class="pagination" aria-label="Strony ulubionych">
+{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Poprzednia</a>{% endif %}
+<span>{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Następna</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

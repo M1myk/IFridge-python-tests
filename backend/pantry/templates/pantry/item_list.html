@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Moja lodówka | IFridge{% endblock %}
+{% block content %}
+    <h1>Moja lodówka</h1>
+    <p>Twoje produkty i dostępne ilości.</p>
+    <p class="actions">
+        <a class="button" href="{% url 'pantry:item-add' %}">Dodaj z katalogu</a>
+        <a href="{% url 'pantry:item-add-new' %}">Dodaj nowy produkt</a>
+    </p>
+    {% if items %}
+        <div class="table-wrapper">
+            <table>
+                <caption>Twoje zapasy</caption>
+                <thead><tr><th scope="col">Produkt</th><th scope="col">Ilość</th><th scope="col">Akcje</th></tr></thead>
+                <tbody>
+                    {% for item in items %}
+                        <tr>
+                            <th scope="row">{{ item.product.name }}</th>
+                            <td>{{ item.quantity|floatformat:"-3" }} {% if item.unit == 'pcs' %}szt.{% else %}{{ item.unit }}{% endif %}</td>
+                            <td class="actions">
+                                <a href="{% url 'pantry:item-edit' item.pk %}" aria-label="Edytuj {{ item.product.name }}">Edytuj</a>
+                                <a href="{% url 'pantry:item-delete' item.pk %}" aria-label="Usuń {{ item.product.name }}">Usuń</a>
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state"><h2>Twoja lodówka jest pusta</h2><p>Wybierz produkt z katalogu lub dodaj nowy.</p></div>
+    {% endif %}
+{% endblock %}

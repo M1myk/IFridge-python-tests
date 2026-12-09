@@ -1,0 +1,46 @@
+            <article class="empty-state recipe-card">
+                <h3>{{ match.recipe.title }}</h3>
+                <p>{{ match.recipe.get_category_display }} · {{ match.recipe.total_time_minutes }} min · Liczba porcji: {{ match.recipe.servings }}</p>
+                <p>{{ match.recipe.description }}</p>
+                {% if match.missing %}
+                    <p><strong>Brakujące składniki</strong></p>
+                    <ul>
+                        {% for item in match.missing %}
+                            <li>{{ item.name }} — {% if item.quantity is None %}sprawdź wymaganą ilość{% else %}{{ item.quantity|floatformat:"-3" }} {% if item.unit == 'pcs' %}szt.{% else %}{{ item.unit }}{% endif %}{% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p><strong>Masz wszystkie wymagane składniki</strong></p>
+                {% endif %}
+                <form method="post" action="{% url 'recipes:favorite-change' match.recipe.pk %}">
+                    {% csrf_token %}
+                    {% if search %}
+                        <input type="hidden" name="next" value="{% url 'recipes:history-detail' search.pk %}">
+                    {% else %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    {% endif %}
+                    {% if match.recipe.pk in favorite_ids %}
+                        <input type="hidden" name="operation" value="remove">
+                        <button type="submit" aria-label="Usuń {{ match.recipe.title }} z ulubionych">Usuń z ulubionych</button>
+                    {% else %}
+                        <button type="submit" aria-label="Dodaj {{ match.recipe.title }} do ulubionych">Dodaj do ulubionych</button>
+                    {% endif %}
+                </form>
+                <details>
+                    <summary>Składniki i przygotowanie</summary>
+                    <h4>Składniki</h4>
+                    <ul>
+                        {% for item in match.ingredients %}
+                            <li>{{ item.name }}{% if item.quantity is not None %} — {{ item.quantity|floatformat:"-3" }} {% if item.unit == 'pcs' %}szt.{% else %}{{ item.unit }}{% endif %}{% endif %}{% if item.is_optional %} (opcjonalnie){% endif %}</li>
+                        {% endfor %}
+                    </ul>
+                    {% if match.recipe.instructions %}
+                        <h4>Przygotowanie</h4>
+                        <ol>
+                            {% for instruction in match.recipe.instructions %}
+                                <li>{% firstof instruction.text instruction %}</li>
+                            {% endfor %}
+                        </ol>
+                    {% endif %}
+                </details>
+            </article>

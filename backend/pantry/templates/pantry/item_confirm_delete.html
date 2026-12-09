@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Usuń produkt | IFridge{% endblock %}
+{% block content %}
+    <h1>Usuń produkt z lodówki</h1>
+    <p>Czy chcesz usunąć produkt „{{ object.product.name }}” ze swojej lodówki?</p>
+    <form method="post" class="editor-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Usuń produkt</button>
+        <a href="{% url 'pantry:item-list' %}">Anuluj</a>
+    </form>
+{% endblock %}

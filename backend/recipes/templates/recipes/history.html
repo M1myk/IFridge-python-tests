@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Historia wyszukiwania | IFridge{% endblock %}
+{% block content %}
+<h1>Historia wyszukiwania</h1>
+{% for search in searches %}
+<article class="empty-state recipe-card">
+    <h2><a href="{% url 'recipes:history-detail' search.pk %}">{{ search.created_at|date:"d.m.Y H:i" }}</a></h2>
+    <ul>{% for result in search.results.all %}<li>{{ result.recipe.title }}</li>{% endfor %}</ul>
+</article>
+{% empty %}<p>Nie masz jeszcze zapisanych wyszukiwań.</p>{% endfor %}
+{% if is_paginated %}
+<nav class="pagination" aria-label="Strony historii">
+{% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">Poprzednia</a>{% endif %}
+<span>{{ page_obj.number }} / {{ paginator.num_pages }}</span>
+{% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Następna</a>{% endif %}
+</nav>
+{% endif %}
+{% endblock %}

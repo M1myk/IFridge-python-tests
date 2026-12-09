@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Katalog produktów | IFridge{% endblock %}
+
+{% block content %}
+    <h1>Katalog produktów</h1>
+    <p>Produkty, które możesz wykorzystać w swojej lodówce i przepisach.</p>
+    <p><a class="button" href="{% url 'pantry:product-add' %}">Dodaj nowy produkt</a></p>
+    <p>Liczba produktów w katalogu: <strong>{{ paginator.count }}</strong></p>
+
+    {% if products %}
+        <div class="table-wrapper">
+            <table>
+                <caption>Produkty z katalogu IFridge</caption>
+                <thead>
+                    <tr>
+                        <th scope="col">Nazwa</th>
+                        <th scope="col">Jednostka domyślna</th>
+                        <th scope="col">Produkt podstawowy</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for product in products %}
+                        <tr>
+                            <th scope="row">{{ product.name }}</th>
+                            <td>{{ product.get_default_unit_display }} ({{ product.default_unit }})</td>
+                            <td>{{ product.is_pantry_staple|yesno:"Tak,Nie" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% if is_paginated %}
+            <nav class="pagination" aria-label="Strony katalogu produktów">
+                {% if page_obj.has_previous %}
+                    <a href="?page={{ page_obj.previous_page_number }}">Poprzednia</a>
+                {% endif %}
+                <span>Strona {{ page_obj.number }} z {{ paginator.num_pages }}</span>
+                {% if page_obj.has_next %}
+                    <a href="?page={{ page_obj.next_page_number }}">Następna</a>
+                {% endif %}
+            </nav>
+        {% endif %}
+    {% else %}
+        <div class="empty-state">
+            <h2>Brak produktów w katalogu</h2>
+            <p>Zaloguj się, aby dodać produkt do katalogu.</p>
+        </div>
+    {% endif %}
+{% endblock %}

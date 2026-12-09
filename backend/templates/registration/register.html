@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Rejestracja | IFridge{% endblock %}
+{% block content %}
+    <h1>Utwórz konto</h1>
+    <form method="post" class="editor-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Zarejestruj się</button>
+    </form>
+    <p>Masz już konto? <a href="{% url 'users:login' %}">Zaloguj się</a>.</p>
+{% endblock %}

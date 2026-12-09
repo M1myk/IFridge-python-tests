@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Nowy produkt | IFridge{% endblock %}
+{% block content %}
+    <h1>{% if from_pantry %}Dodaj nowy produkt do lodówki{% else %}Dodaj nowy produkt do katalogu{% endif %}</h1>
+    <p>Nowy produkt będzie widoczny w katalogu dla wszystkich.</p>
+    {% if from_pantry %}
+        <p>Produkt już istnieje? <a href="{% url 'pantry:item-add' %}">Wybierz go z katalogu</a>.</p>
+    {% endif %}
+    <form method="post" class="editor-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% if from_pantry %}Dodaj do lodówki i katalogu{% else %}Dodaj do katalogu{% endif %}</button>
+        {% if from_pantry %}
+            <a href="{% url 'pantry:item-list' %}">Anuluj</a>
+        {% else %}
+            <a href="{% url 'pantry:product-list' %}">Anuluj</a>
+        {% endif %}
+    </form>
+{% endblock %}

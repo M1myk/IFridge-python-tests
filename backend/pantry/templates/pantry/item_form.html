@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{% if editing %}Edytuj ilość{% else %}Dodaj produkt{% endif %} | IFridge{% endblock %}
+{% block content %}
+    <h1>{% if editing %}Edytuj ilość produktu{% else %}Dodaj produkt do lodówki{% endif %}</h1>
+    {% if not editing %}
+        <p>Jeśli masz już ten produkt, podana ilość zostanie dodana do obecnego zapasu.</p>
+        <p>Brakuje go w katalogu? <a href="{% url 'pantry:item-add-new' %}">Dodaj nowy produkt</a>.</p>
+    {% endif %}
+    <form method="post" class="editor-form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">{% if editing %}Zapisz zmiany{% else %}Dodaj produkt{% endif %}</button>
+        <a href="{% url 'pantry:item-list' %}">Anuluj</a>
+    </form>
+{% endblock %}
