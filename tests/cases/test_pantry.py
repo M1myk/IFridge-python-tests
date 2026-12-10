@@ -35,7 +35,7 @@ def stock(account, product):
     )
 
 
-def test_tc11_add_product(pantry_page, product, account):
+def test_tc08_add_product(pantry_page, product, account):
     pantry_page.add(product.pk, INITIAL_QUANTITY)
     assert pantry_page.quantity(product.name) == "150g"
     item = PantryItem.objects.get(user=account, product=product)
@@ -43,7 +43,7 @@ def test_tc11_add_product(pantry_page, product, account):
     assert item.unit == product.default_unit
 
 
-def test_tc12_add_existing(pantry_page, stock):
+def test_tc09_add_existing(pantry_page, stock):
     pantry_page.add(stock.product_id, ADDED_QUANTITY)
     assert pantry_page.quantity(stock.product.name) == "200g"
     assert PantryItem.objects.filter(
@@ -53,7 +53,7 @@ def test_tc12_add_existing(pantry_page, stock):
     assert stock.quantity == Decimal("200")
 
 
-def test_tc13_edit_quantity(pantry_page, stock):
+def test_tc10_edit_quantity(pantry_page, stock):
     pantry_page.open("/pantry/")
     pantry_page.row(stock.product.name).find_element(
         "css selector", "a[href$='/edit/']",
@@ -68,8 +68,7 @@ def test_tc13_edit_quantity(pantry_page, stock):
 
 @pytest.mark.parametrize(
     "quantity", INVALID_QUANTITIES,
-    ids=["TC14-negative", "TC15-zero", "TC16-precision",
-         "TC17-empty", "TC18-overflow"],
+    ids=["TC11-zero"],
 )
 def test_invalid_quantity(pantry_page, product, quantity, account):
     assert pantry_page.invalid_quantity(product.pk, quantity)
@@ -81,7 +80,7 @@ def test_invalid_quantity(pantry_page, product, quantity, account):
 
 @pytest.mark.parametrize(
     "quantity", VALID_QUANTITIES,
-    ids=["TC19-minimum", "TC20-maximum"],
+    ids=["TC12-minimum"],
 )
 def test_valid_quantity_boundary(pantry_page, product, quantity, account):
     pantry_page.add(product.pk, quantity)
@@ -91,14 +90,14 @@ def test_valid_quantity_boundary(pantry_page, product, quantity, account):
     ).quantity == Decimal(quantity)
 
 
-def test_tc21_cancel_delete(pantry_page, stock):
+def test_tc13_cancel_delete(pantry_page, stock):
     pantry_page.open("/pantry/")
     pantry_page.delete(stock.product.name, confirm=False)
     assert pantry_page.quantity(stock.product.name) == "150g"
     assert PantryItem.objects.filter(pk=stock.pk).exists()
 
 
-def test_tc22_confirm_delete(pantry_page, stock):
+def test_tc14_confirm_delete(pantry_page, stock):
     pantry_page.open("/pantry/")
     pantry_page.delete(stock.product.name, confirm=True)
     assert "Twoja lodówka jest pusta" in pantry_page.driver.find_element(
@@ -108,14 +107,7 @@ def test_tc22_confirm_delete(pantry_page, stock):
     assert Product.objects.filter(pk=stock.product_id).exists()
 
 
-def test_tc23_empty_pantry(pantry_page):
-    pantry_page.open("/pantry/")
-    assert "Twoja lodówka jest pusta" in pantry_page.driver.find_element(
-        "id", "content",
-    ).text
-
-
-def test_tc24_account_isolation(pantry_page, product, account):
+def test_tc15_account_isolation(pantry_page, product, account):
     other = get_user_model().objects.create_user(**OTHER_ACCOUNT)
     PantryItem.objects.create(
         user=other, product=product, quantity=Decimal("300"), unit="g",

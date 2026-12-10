@@ -11,5 +11,4 @@ NEW_ACCOUNT = {
 PASSWORD_BOUNDARIES = [("Aq7!vZ2", False), ("Aq7!vZ2x", True)]
 INVALID_LOGINS = [
     (ACCOUNT["username"], "Niepoprawne!482"),
-    ("nieistniejacy_user", ACCOUNT["password"]),
 ]

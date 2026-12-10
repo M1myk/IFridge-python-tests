@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.8, pytest-9.2.0, pluggy-1.7.0 -- /Users/mimyk/VSCode/IFridge-python-tests/.venv/bin/python
+cachedir: .pytest_cache
+metadata: {'Python': '3.14.8', 'Platform': 'macOS-26.5-arm64-arm-64bit-Mach-O', 'Packages': {'pytest': '9.2.0', 'pluggy': '1.7.0'}, 'Plugins': {'metadata': '3.1.1', 'html': '4.2.0', 'anyio': '4.16.0', 'django': '4.14.0'}, 'JAVA_HOME': '/Users/mimyk/Library/Java/JavaVirtualMachines/ms-21.0.11/Contents/Home'}
+django: version: 6.1.2, settings: tests.settings (from ini)
+rootdir: /Users/mimyk/VSCode/IFridge-python-tests/tests
+configfile: pytest.ini
+plugins: metadata-3.1.1, html-4.2.0, anyio-4.16.0, django-4.14.0
+collecting ... collected 1 item
+
+cases/test_recipes.py::test_tc38_generation_error_dialog PASSED          [100%]
+
+- generated xml file: /Users/mimyk/VSCode/IFridge-python-tests/tests/reports/results.xml -
+- Generated html report: file:///Users/mimyk/VSCode/IFridge-python-tests/tests/reports/tests.html -
+============================== 1 passed in 4.74s ===============================
