@@ -1,7 +1,7 @@
 PRODUCT = {"name": "Ryż testowy", "default_unit": "g"}
 OTHER_ACCOUNT = {
     "username": "other_owner",
-    "email": "other_owner@example.test",
+    "email": "other_owner@test.test",
     "password": "Inne!Konto573",
 }
 VALID_QUANTITIES = ["0.001"]

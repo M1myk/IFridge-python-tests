@@ -14,13 +14,12 @@ class RecipesPage(AccountPage):
         Select(self.driver.find_element(
             By.ID, "id_time_filter",
         )).select_by_value(time_filter)
-        old = self.driver.find_element(By.ID, "content")
+        previous_document = self.document_id()
         self.driver.find_element(
             By.CSS_SELECTOR,
             "#recipe-search-form button:not([formmethod])",
         ).click()
-        self.wait.until(EC.staleness_of(old))
-        self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
+        self.wait_for_navigation(previous_document)
 
     def titles(self):
         return [element.text for element in self.driver.find_elements(
@@ -42,10 +41,9 @@ class RecipesPage(AccountPage):
         return self.wait.until(EC.visibility_of(steps)).text
 
     def change_favorite(self, title):
-        old = self.driver.find_element(By.ID, "content")
+        previous_document = self.document_id()
         self.card(title).find_element(By.CSS_SELECTOR, "form button").click()
-        self.wait.until(EC.staleness_of(old))
-        self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
+        self.wait_for_navigation(previous_document)
 
     def start_generation(self):
         # Zapis stanu po submit, przed przejściem na odpowiedź POST.
@@ -59,12 +57,11 @@ class RecipesPage(AccountPage):
             "'#recipe-search-form button')).every(button => button.disabled)"
             "})), {once: true});",
         )
-        old = self.driver.find_element(By.ID, "content")
+        previous_document = self.document_id()
         self.wait.until(EC.element_to_be_clickable((
             By.CSS_SELECTOR, "#recipe-search-form button[formmethod=post]",
         ))).click()
-        self.wait.until(EC.staleness_of(old))
-        self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
+        self.wait_for_navigation(previous_document)
         return self.driver.execute_script(
             "return JSON.parse(sessionStorage.getItem('generation-state'));",
         )

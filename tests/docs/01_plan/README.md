@@ -13,12 +13,12 @@ Konta są przygotowywane zgodnie z warunkami danego przypadku.
 
 | ID | Cel | Warunki wstępne | Kroki | Dane | Oczekiwany rezultat | Technika |
 |---|---|---|---|---|---|---|
-| TC-01 | Poprawna rejestracja i użycie nowego konta | Brak konta selenium_new | Otwórz rejestrację; uzupełnij NEW_ACCOUNT; wyślij; zaloguj nowe konto | NEW_ACCOUNT | Przekierowanie do logowania, komunikat sukcesu; nowe konto otwiera lodówkę | EP poprawna |
+| TC-01 | Poprawna rejestracja i użycie nowego konta | Brak konta new_account | Otwórz rejestrację; uzupełnij NEW_ACCOUNT; wyślij; zaloguj nowe konto | NEW_ACCOUNT | Przekierowanie do logowania, komunikat sukcesu; nowe konto otwiera lodówkę | EP poprawna |
 | TC-02 | Odrzucenie zajętego e-maila | Istnieje ACCOUNT | Zarejestruj nowy login z e-mailem ACCOUNT | Nowy login, zajęty e-mail, poprawne hasło | Błąd e-maila; nowe konto nie powstaje | EP niepoprawna |
 | TC-03 | Dolna granica hasła minus 1 | Brak nowego konta | Wyślij rejestrację z hasłem długości 7 | Aq7!vZ2 | Błąd minimalnej długości 8; brak konta | AWB 7 |
 | TC-04 | Dolna granica hasła | Brak nowego konta | Wyślij rejestrację z hasłem długości 8 | Aq7!vZ2x | Konto powstaje; przekierowanie do logowania | AWB 8 |
 | TC-05 | Poprawne logowanie | Istnieje ACCOUNT | Otwórz logowanie; wpisz dane ACCOUNT; wyślij | ACCOUNT | Strona /pantry/ i nazwa użytkownika w nawigacji | EP poprawna |
-| TC-06 | Błędne hasło | Istnieje ACCOUNT | Zaloguj z błędnym hasłem; otwórz /pantry/ | ACCOUNT.username; Niepoprawne!482 | Błąd logowania; prywatna strona przekierowuje do logowania | EP niepoprawna |
+| TC-06 | Błędne hasło | Istnieje ACCOUNT | Zaloguj z błędnym hasłem; otwórz /pantry/ | ACCOUNT.username; inCorrect!123 | Błąd logowania; prywatna strona przekierowuje do logowania | EP niepoprawna |
 | TC-07 | Wylogowanie kończy dostęp | Istnieje ACCOUNT | Zaloguj; kliknij Wyloguj; otwórz /pantry/ | ACCOUNT | Powrót do logowania i brak dostępu do prywatnej strony | Przejście stanu |
 
 ## Lodówka

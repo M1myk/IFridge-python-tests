@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="25" time="48.898" timestamp="2026-12-15T21:01:35.719551+00:00" hostname="MacBookPro"><testcase classname="cases.test_accounts" name="test_tc01_registration" time="2.824" /><testcase classname="cases.test_accounts" name="test_tc02_duplicate_email" time="1.409" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC03-7-chars]" time="1.223" /><testcase classname="cases.test_accounts" name="test_password_boundary[TC04-8-chars]" time="1.242" /><testcase classname="cases.test_accounts" name="test_tc05_login" time="1.122" /><testcase classname="cases.test_accounts" name="test_invalid_login[TC06-wrong-password]" time="1.228" /><testcase classname="cases.test_accounts" name="test_tc07_logout" time="1.150" /><testcase classname="cases.test_pantry" name="test_tc08_add_product" time="2.010" /><testcase classname="cases.test_pantry" name="test_tc09_add_existing" time="1.323" /><testcase classname="cases.test_pantry" name="test_tc10_edit_quantity" time="2.164" /><testcase classname="cases.test_pantry" name="test_invalid_quantity[TC11-zero]" time="1.709" /><testcase classname="cases.test_pantry" name="test_valid_quantity_boundary[TC12-minimum]" time="2.270" /><testcase classname="cases.test_pantry" name="test_tc13_cancel_delete" time="2.012" /><testcase classname="cases.test_pantry" name="test_tc14_confirm_delete" time="2.741" /><testcase classname="cases.test_pantry" name="test_tc15_account_isolation" time="1.944" /><testcase classname="cases.test_recipes" name="test_tc16_category" time="2.581" /><testcase classname="cases.test_recipes" name="test_time_boundary[TC17-short-20]" time="2.030"><failure message="selenium.common.exceptions.WebDriverException: Message: unknown error: unhandled inspector error: {&quot;code&quot;:-32000,&quot;message&quot;:&quot;Node with given id does not belong to the document&quot;}&#10;  (Session info: chrome=159.0.8154.59)&#10;Stacktrace:&#10;0   chromedriver                        0x00000001023bf944 chromedriver + 3012932&#10;1   chromedriver                        0x0000000102724e44 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148224&#10;[+26 more lines; full report in element text]">recipes_page = &lt;tests.pages.recipes.RecipesPage object at 0x1103cbc50&gt;
+time_filter = 'short', expected = ['Ryż na śniadanie']
+
+    @pytest.mark.parametrize(
+        "time_filter,expected", TIME_CASES,
+        ids=["TC17-short-20", "TC18-medium-21-45", "TC19-long-46"],
+    )
+    def test_time_boundary(recipes_page, time_filter, expected):
+&gt;       recipes_page.search(time_filter=time_filter)
+
+tests/cases/test_recipes.py:58: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+tests/pages/recipes.py:22: in search
+    self.wait.until(EC.staleness_of(old))
+.venv/lib/python3.14/site-packages/selenium/webdriver/support/wait.py:112: in until
+    value = method(self._driver)
+            ^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/selenium/webdriver/support/expected_conditions.py:546: in _predicate
+    element.is_enabled()
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webelement.py:238: in is_enabled
+    return self._execute(Command.IS_ELEMENT_ENABLED)["value"]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webelement.py:532: in _execute
+    return self._parent.execute(command, params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/webdriver.py:569: in execute
+    self.error_handler.check_response(response)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+self = &lt;selenium.webdriver.remote.errorhandler.ErrorHandler object at 0x1108b90d0&gt;
+response = {'status': 500, 'value': '{"value":{"error":"unknown error","message":"unknown error: unhandled inspector error: {\\"c...000182871c54 _pthread_start + 132\\n27  libsystem_pthread.dylib             0x000000018286cc18 thread_start + 4\\n"}}'}
+
+    def check_response(self, response: dict[str, Any]) -&gt; None:
+        """Check that a JSON response from the WebDriver does not have an error.
+    
+        Args:
+            response: The JSON response from the WebDriver server as a dictionary
+                object.
+    
+        Raises:
+            WebDriverException: If the response contains an error message.
+        """
+        status = response.get("status", None)
+        if not status or status == ErrorCode.SUCCESS:
+            return
+        value = None
+        message = response.get("message", "")
+        screen: str = response.get("screen", "")
+        stacktrace = None
+        if isinstance(status, int):
+            value_json = response.get("value", None)
+            if value_json and isinstance(value_json, str):
+                try:
+                    value = json.loads(value_json)
+                    if isinstance(value, dict):
+                        if len(value) == 1:
+                            value = value["value"]
+                        status = value.get("error", None)
+                        if not status:
+                            status = value.get("status", ErrorCode.UNKNOWN_ERROR)
+                            message = value.get("value") or value.get("message")
+                            if not isinstance(message, str):
+                                value = message
+                                message = message.get("message") if isinstance(message, dict) else None
+                        else:
+                            message = value.get("message", None)
+                except ValueError:
+                    pass
+    
+        exception_class: type[WebDriverException]
+        e = ErrorCode()
+        error_codes = [item for item in dir(e) if not item.startswith("__")]
+        for error_code in error_codes:
+            error_info = getattr(ErrorCode, error_code)
+            if isinstance(error_info, list) and status in error_info:
+                exception_class = getattr(ExceptionMapping, error_code, WebDriverException)
+                break
+        else:
+            exception_class = WebDriverException
+    
+        if not value:
+            value = response.get("value")
+        if isinstance(value, str):
+            raise exception_class(value)
+        if isinstance(value, dict):
+            if message == "" and "message" in value:
+                message = value["message"]
+    
+            screen = None  # type: ignore[assignment]
+            if "screen" in value:
+                screen = value["screen"]
+    
+            stacktrace = None
+            st_value = value.get("stackTrace") or value.get("stacktrace")
+            if st_value:
+                if isinstance(st_value, str):
+                    stacktrace = st_value.split("\n")
+                else:
+                    stacktrace = []
+                    try:
+                        for frame in st_value:
+                            line = frame.get("lineNumber", "")
+                            file = frame.get("fileName", "&lt;anonymous&gt;")
+                            if line:
+                                file = f"{file}:{line}"
+                            meth = frame.get("methodName", "&lt;anonymous&gt;")
+                            if "className" in frame:
+                                meth = f"{frame['className']}.{meth}"
+                            msg = "    at %s (%s)"
+                            msg = msg % (meth, file)
+                            stacktrace.append(msg)
+                    except TypeError:
+                        pass
+        if exception_class == UnexpectedAlertPresentException:
+            alert_text = None
+            if isinstance(value, dict):
+                if "data" in value:
+                    alert_text = value["data"].get("text")
+                elif "alert" in value:
+                    alert_text = value["alert"].get("text")
+            raise exception_class(message, screen, stacktrace, alert_text)
+&gt;       raise exception_class(message, screen, stacktrace)
+E       selenium.common.exceptions.WebDriverException: Message: unknown error: unhandled inspector error: {"code":-32000,"message":"Node with given id does not belong to the document"}
+E         (Session info: chrome=159.0.8154.59)
+E       Stacktrace:
+E       0   chromedriver                        0x00000001023bf944 chromedriver + 3012932
+E       1   chromedriver                        0x0000000102724e44 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 148224
+E       2   chromedriver                        0x00000001027191b8 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 99956
+E       3   chromedriver                        0x000000010271821c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 95960
+E       4   chromedriver                        0x0000000102718664 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 97056
+E       5   chromedriver                        0x0000000102730584 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 195136
+E       6   chromedriver                        0x00000001027322bc __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 202616
+E       7   chromedriver                        0x000000010273196c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 200232
+E       8   chromedriver                        0x0000000102729dec __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 168616
+E       9   chromedriver                        0x0000000102728f88 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 164932
+E       10  chromedriver                        0x000000010272b354 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 174096
+E       11  chromedriver                        0x000000010272b424 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 174304
+E       12  chromedriver                        0x0000000102759b80 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 364604
+E       13  chromedriver                        0x0000000102709d7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+E       14  chromedriver                        0x0000000102709d7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+E       15  chromedriver                        0x000000010278e434 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 579824
+E       16  chromedriver                        0x0000000102709d7c __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 37432
+E       17  chromedriver                        0x0000000102754a78 __crubit_thunk_d2b312eafe2e4cda__uRNvNtCsi5y0yZgPDoA_u25web_upackage_urust_u351f7ff36parser23parse_umagic_uand_uversion + 343860
+E       18  chromedriver                        0x000000010237fc70 chromedriver + 2751600
+E       19  chromedriver                        0x0000000102392030 chromedriver + 2826288
+E       20  chromedriver                        0x00000001023779ec chromedriver + 2718188
+E       21  chromedriver                        0x00000001023928f8 chromedriver + 2828536
+E       22  chromedriver                        0x000000010236b10c chromedriver + 2666764
+E       23  chromedriver                        0x00000001023ae944 chromedriver + 2943300
+E       24  chromedriver                        0x00000001023aeab8 chromedriver + 2943672
+E       25  chromedriver                        0x00000001023bf4c4 chromedriver + 3011780
+E       26  libsystem_pthread.dylib             0x0000000182871c54 _pthread_start + 132
+E       27  libsystem_pthread.dylib             0x000000018286cc18 thread_start + 4
+
+.venv/lib/python3.14/site-packages/selenium/webdriver/remote/errorhandler.py:234: WebDriverException</failure></testcase><testcase classname="cases.test_recipes" name="test_time_boundary[TC18-medium-21-45]" time="2.282" /><testcase classname="cases.test_recipes" name="test_time_boundary[TC19-long-46]" time="2.215" /><testcase classname="cases.test_recipes" name="test_tc20_no_matches" time="2.120" /><testcase classname="cases.test_recipes" name="test_missing_ingredients[TC21-missing-50]" time="2.089" /><testcase classname="cases.test_recipes" name="test_missing_ingredients[TC22-exact-stock]" time="1.558" /><testcase classname="cases.test_recipes" name="test_tc23_add_favorite" time="2.742" /><testcase classname="cases.test_recipes" name="test_tc24_remove_favorite" time="2.456" /><testcase classname="cases.test_recipes" name="test_tc25_generation_error_dialog" time="1.741" /></testsuite></testsuites>

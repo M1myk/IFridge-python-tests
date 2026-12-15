@@ -22,3 +22,7 @@ Obiekt strony przepisów jest w `tests/pages/recipes.py`, dane w
 Filtry obsługiwane są przez Select.
 Test modala zapisuje jego stan i blokadę przycisków po zdarzeniu submit,
 przed przejściem na odpowiedź POST. Odpowiedź AI jest symulowana.
+
+Po wysłaniu formularza test czeka na zmianę dokumentu przez
+`performance.timeOrigin` i stan `document.readyState` równy `complete`.
+Nie odczytuje elementów poprzedniej strony po nawigacji.
