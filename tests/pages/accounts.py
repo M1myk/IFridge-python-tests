@@ -15,6 +15,17 @@ class AccountPage:
         self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
         return self
 
+    def document_id(self):
+        return self.driver.execute_script("return performance.timeOrigin;")
+
+    def wait_for_navigation(self, previous_document):
+        self.wait.until(lambda driver: driver.execute_script(
+            "return performance.timeOrigin !== arguments[0] "
+            "&& document.readyState === 'complete';",
+            previous_document,
+        ))
+        self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
+
     def fill(self, name, value):
         field = self.wait.until(EC.visibility_of_element_located(
             (By.ID, "id_" + name)))
@@ -24,10 +35,9 @@ class AccountPage:
     def submit(self):
         button = self.wait.until(EC.element_to_be_clickable(
             (By.CSS_SELECTOR, "main form button[type='submit']")))
-        old_page = self.driver.find_element(By.ID, "content")
+        previous_document = self.document_id()
         button.click()
-        self.wait.until(EC.staleness_of(old_page))
-        self.wait.until(EC.visibility_of_element_located((By.ID, "content")))
+        self.wait_for_navigation(previous_document)
 
     def errors(self):
         return self.wait.until(EC.visibility_of_element_located(
